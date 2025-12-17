@@ -5,6 +5,7 @@ import dao.IUser;
 import entities.User;
 
 import java.sql.ResultSet;
+import java.util.ArrayList;
 import java.util.List;
 
 public class UserImpl implements IUser {
@@ -15,7 +16,7 @@ public class UserImpl implements IUser {
     @Override
     public int add(User user) {
         //Ecriture de la requete SQL
-        String sql = "INSERT INTO utilisateurs (id,nom,email, mot_de_passe, role) VALUES (NULL, ?, ?, ?, ?)";
+        String sql = "INSERT INTO utilisateurs (id,nom,email, mot_de_passe, User) VALUES (NULL, ?, ?, ?, ?)";
         try {
             //Ouverture de la connexion et Préparation de la requete SQL
             db.initPrepar(sql);
@@ -36,7 +37,25 @@ public class UserImpl implements IUser {
 
     @Override
     public List<User> getAll() {
-        return List.of();
+        List<User> users = new ArrayList<>();
+        String sql = "SELECT * FROM utilisateurs ORDER BY nom ASC";
+        try{
+            db.initPrepar(sql);
+            rs = db.executeSelect();
+            while (rs.next()){
+                User User = new User();
+                User.setId(rs.getInt(1));
+                User.setNom(rs.getString("nom"));
+                User.setEmail(rs.getString(3));
+                User.setRole(rs.getString("role"));
+
+                users.add(User);
+            }
+            db.closeConnection();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return users;
     }
 
     @Override
