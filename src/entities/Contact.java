@@ -5,6 +5,7 @@ public class Contact {
     private String nom;
     private String email;
     private String adresse;
+    private String telephone;
     private int utilisateur_id;
 
     public int getId() {
@@ -15,6 +16,12 @@ public class Contact {
         this.id = id;
     }
 
+    public void setTelephone(String telephone) {
+        this.telephone = telephone;
+    }
+    public String getTelephone() {
+        return telephone;
+    }
     public String getNom() {
         return nom;
     }

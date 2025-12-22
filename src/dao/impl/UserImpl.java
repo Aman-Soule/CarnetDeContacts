@@ -16,7 +16,7 @@ public class UserImpl implements IUser {
     @Override
     public int add(User user) {
         //Ecriture de la requete SQL
-        String sql = "INSERT INTO utilisateurs (id,nom,email, mot_de_passe, User) VALUES (NULL, ?, ?, ?, ?)";
+        String sql = "INSERT INTO utilisateurs (id,nom,email, mot_de_passe, role) VALUES (NULL, ?, ?, ?, ?)";
         try {
             //Ouverture de la connexion et Préparation de la requete SQL
             db.initPrepar(sql);

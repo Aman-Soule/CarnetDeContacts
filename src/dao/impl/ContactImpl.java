@@ -3,8 +3,10 @@ package dao.impl;
 import config.DB;
 import dao.IContact;
 import entities.Contact;
+import entities.User;
 
 import java.sql.ResultSet;
+import java.util.ArrayList;
 import java.util.List;
 
 public class ContactImpl implements IContact {
@@ -15,15 +17,16 @@ public class ContactImpl implements IContact {
     @Override
     public int add(Contact contact) {
         //Ecriture de la requete SQL
-        String sql = "INSERT INTO contacts (id,nom,email, adresse, utilisateurs_id) VALUES (NULL, ?, ?, ?, ?)";
+        String sql = "INSERT INTO contacts (id,nom,email,telephone,  adresse, utilisateur_id) VALUES (NULL, ?, ?,?, ?, ?)";
         try {
             //Ouverture de la connexion et Préparation de la requete SQL
             db.initPrepar(sql);
             //Passage de valeurs
             db.getPstm().setString(1, contact.getNom());
             db.getPstm().setString(2, contact.getEmail());
-            db.getPstm().setString(3, contact.getAdresse());
-            db.getPstm().setInt(4, contact.getUtilisateur_id());
+            db.getPstm().setString(3, contact.getTelephone());
+            db.getPstm().setString(4, contact.getAdresse());
+            db.getPstm().setInt(5, contact.getUtilisateur_id());
             //Exécution de la requete
             ok = db.executeMaj();
             //Fermeture de la connexion
@@ -36,7 +39,28 @@ public class ContactImpl implements IContact {
 
     @Override
     public List<Contact> getAll() {
-        return List.of();
+        List<Contact> contacts = new ArrayList<>();
+        String sql = "SELECT * FROM contacts ORDER BY nom ASC";
+        try{
+            db.initPrepar(sql);
+            rs = db.executeSelect();
+            while (rs.next()){
+                Contact Contact = new Contact();
+                Contact.setId(rs.getInt(1));
+                Contact.setNom(rs.getString("nom"));
+                Contact.setEmail(rs.getString("email"));
+                Contact.setTelephone(rs.getString("telephone"));
+                Contact.setAdresse(rs.getString("adresse"));
+                Contact.setUtilisateur_id(rs.getInt("utilisateur_id"));
+
+                contacts.add(Contact);
+            }
+            db.closeConnection();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return contacts;
+
     }
 
     @Override
