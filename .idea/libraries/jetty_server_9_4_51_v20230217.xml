@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="jetty-server-9.4.51.v20230217">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/jetty-server-9.4.51.v20230217.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

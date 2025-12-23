@@ -72,4 +72,33 @@ public class UserImpl implements IUser {
     public int delete(int id) {
         return 0;
     }
+
+    @Override
+    public User login(String email, String password) {
+        User user = null;
+        String sql = "SELECT * FROM utilisateurs WHERE email = ? AND mot_de_passe = ?";
+
+        try {
+            db.initPrepar(sql);
+            db.getPstm().setString(1, email);
+            db.getPstm().setString(2, password);
+
+            rs = db.executeSelect();
+
+            if (rs.next()) {
+                user = new User();
+                user.setId(rs.getInt("id"));
+                user.setNom(rs.getString("nom"));
+                user.setEmail(rs.getString("email"));
+                user.setRole(rs.getString("role"));
+                // Note: Ne pas renvoyer le mot de passe pour des raisons de sécurité
+            }
+
+            db.closeConnection();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        return user; // Retourne null si l'utilisateur n'est pas trouvé
+    }
 }
